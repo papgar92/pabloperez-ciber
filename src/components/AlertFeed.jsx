@@ -18,7 +18,7 @@ const DETAIL = {
 
 // Alerta-pista (vive aquí, no en content.js)
 const CLUE = {
-  id: 'A-1151', mitre: 'C2?', sev: 'warn',
+  id: 'A-1199', mitre: 'C2?', sev: 'warn',
   es: { title: 'Cadena cifrada interceptada (egress)', src: 'anomalía · sin clasificar', status: 'Revisar' },
   en: { title: 'Encrypted string intercepted (egress)', src: 'anomaly · unclassified', status: 'Review' },
 };
@@ -54,7 +54,7 @@ export default function AlertFeed({ lang, onInvestigate }) {
           {list.slice(0, count).map((a, i) => {
             const s = sevStyle[a.sev];
             const L = a[lang];
-            const isClue = a.id === 'A-1151';
+            const isClue = a.id === CLUE.id;
             const isOpen = openId === a.id;
             const det = DETAIL[a.id];
             return (
@@ -97,7 +97,7 @@ export default function AlertFeed({ lang, onInvestigate }) {
                             <div className="mono text-[13px] text-warn break-all mt-1">YmFua2Fp</div>
                             <div className="mono text-[10.5px] text-ink-mute mt-1">{lang === 'es' ? '// patrón base64 · sin clasificar' : '// base64 pattern · unclassified'}</div>
                             <button
-                              onClick={() => onInvestigate && onInvestigate('analizar A-1151')}
+                              onClick={() => onInvestigate && onInvestigate(`analizar ${CLUE.id}`)}
                               className="mt-3 mono text-[12px] text-ok border border-ok/40 rounded px-3 py-1.5 hover:bg-ok/10 transition-colors"
                             >
                               {lang === 'es' ? '→ Investigar en consola' : '→ Investigate in console'}
